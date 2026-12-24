@@ -72,8 +72,8 @@ function next() {
     port = null;
     finish(
       /not found|forbidden/i.test(reason)
-        ? 'Error: the download helper is not installed. Run host\\bbb_dl_setup.bat, then try again.'
-        : `Error: the download helper stopped. ${reason}`,
+        ? 'The download helper is not installed. Run host\\bbb_dl_setup.bat, then try again.'
+        : `The download helper stopped. Start the download again. ${reason}`,
     );
   });
   current.postMessage({ action: 'download', url, preset: job.preset });
@@ -86,7 +86,7 @@ const actions = {
     next();
   },
   cancel() {
-    if (job?.active) finish('Download cancelled.');
+    if (job?.active) finish('You cancelled the download.');
   },
   async openDownload() {
     await chrome.storage.session.set({ tab: 'download' });

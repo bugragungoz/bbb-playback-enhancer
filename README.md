@@ -1,66 +1,60 @@
+> [!WARNING]
+> Version 2.0 was tested with a sample recording on the real BigBlueButton player, in Chromium on
+> Linux. Not tested yet: a real university server, a download started from the browser on Windows,
+> Brave and Edge. If something fails there, please
+> [open an issue](https://github.com/bugragungoz/bbb-playback-enhancer/issues) with the text under **Log**.
+
 <p align="center"><img src="docs/icon.svg" width="96" alt=""></p>
 
 <h1 align="center">BBB Playback Enhancer</h1>
-<p align="center">A cleaner player and one-click MP4 downloads for BigBlueButton recordings.</p>
-<p align="center"><b>English</b> | <a href="README.tr.md">Türkçe</a> | <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><b>Watch BigBlueButton recordings in a plain player and save them as MP4.</b></p>
+<p align="center"><b>English</b> | <a href="README.tr.md">Türkçe</a></p>
+<p align="center"><a href="https://github.com/bugragungoz/bbb-playback-enhancer/archive/refs/heads/master.zip"><b>Download</b></a> · <a href="docs/MANUAL.md">User manual</a> · <a href="CHANGELOG.md">Changes</a></p>
 
-![A recording with the control bar and the speed menu open](docs/player.png)
+![A recording with the control bar and the speed menu open](docs/screenshot-player.png)
+
+This browser extension changes the page where a BigBlueButton recording plays: the slides fill the
+window and one bar holds the controls. It works on addresses that contain `/playback/presentation/`.
+The player runs on any system; downloads need Windows. Recordings that ask for a login can be played
+but not downloaded.
 
 ## Features
 
-<img src="docs/popup.png" width="300" align="right" alt="Download queue in the popup">
+- **Stage:** slides or the screen share fill the window; webcams and chat are hidden.
+- **Speed:** 0.25x to 16x, from the bar or the keyboard.
+- **Keyboard:** play, skip 10 seconds, volume, speed, mute and fullscreen each have a key.
+- **Download:** saves slides, screen share and sound as MP4 in 1080p, 720p or 480p, without webcams.
+- **Queue:** takes several links or a `.txt` file; one failed recording does not stop the others.
+- **Background:** a download goes on when you close the extension window.
+- **Themes:** 33 dark and light themes for the player and the extension window.
 
-- **Player:** slides or screen share fill the window, with one bar for seeking, volume, speed
-  (0.25x to 16x) and fullscreen.
-- **Download:** saves recordings as MP4 (slides, screen share and audio) in 1080p, 720p or 480p.
-  Paste several links or load a `.txt` file to queue them.
-- **Background work:** closing the popup does not stop a download, and one failed recording does not
-  stop the queue.
+![Starting a recording, skipping ahead, choosing 1.5x and jumping to the screen share](docs/demo-player.gif)
 
-<br clear="right">
-
-## Install
-
-The player works in Chrome, Brave and Edge on any system. Downloads need Windows and
-[Python 3.10+](https://www.python.org/downloads/).
-
-1. Download this repository (**Code** > **Download ZIP**) and unpack it to a permanent folder.
-2. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the
-   `extension` folder.
-3. For downloads, run `host\bbb_dl_setup.bat`. It installs
-   [bbb-dl](https://github.com/C0D3D3V/bbb-dl), its browser and ffmpeg, then registers the download
-   helper for your user account. No administrator rights needed.
-
-Videos are saved to `C:\croxz`. If you move the folder, run the setup again.
-
-## Shortcuts
-
-| Key | Action |
+| Download queue | Settings, with the Nord theme |
 |---|---|
-| `Space` / `K` | Play / pause |
-| `Left` / `Right` | Back / forward 10 s |
-| `Up` / `Down` | Volume |
-| `<` / `>` | Slower / faster |
-| `0` - `9` | Jump to 0 - 90 % |
-| `M` | Mute |
-| `F` or double-click | Fullscreen |
+| ![Three links, the quality choice and the progress of the second recording](docs/screenshot-download.png) | ![The theme setting](docs/screenshot-settings.png) |
 
-## Limits
+## Installation
 
-- Webcams and chat are hidden in the player, and webcams are left out of downloads.
-- Works on addresses that contain `/playback/presentation/`. Recordings that require a login can be
-  played but not downloaded.
+1. [Download](https://github.com/bugragungoz/bbb-playback-enhancer/archive/refs/heads/master.zip) the
+   project and unpack it to a folder that will stay there.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the `extension` folder. The player works now.
+4. For downloads, install [Python 3.10 or newer](https://www.python.org/downloads/) with **Add
+   python.exe to PATH** checked.
+5. Run `host\bbb_dl_setup.bat`. It installs [bbb-dl](https://github.com/C0D3D3V/bbb-dl), the browser it
+   uses and ffmpeg. It does not ask for administrator rights.
 
-## Development
+Videos are saved to `C:\croxz`. If you move the project folder, load the extension and run the setup
+again.
 
-`extension/` is plain JavaScript without a build step; `host/` is one Python file.
+## How it was made
 
-```bash
-python -m unittest discover tests
-npm install --no-save playwright && node tests/extension.mjs   # Linux
-```
+The code, tests and texts were written by AI, with Claude Code, at Buğra Güngöz's request.
+Downloads are made by [bbb-dl](https://github.com/C0D3D3V/bbb-dl) by C0D3D3V, which uses
+[ffmpeg](https://ffmpeg.org) and [Playwright](https://playwright.dev). Thanks to them and to
+[BigBlueButton](https://bigbluebutton.org), which this project is not affiliated with.
 
 ## License
 
-[MIT](LICENSE). Downloads are made by [bbb-dl](https://github.com/C0D3D3V/bbb-dl) by C0D3D3V. Built
-with Claude Code. Not affiliated with BigBlueButton.
+[MIT](LICENSE)

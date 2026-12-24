@@ -91,6 +91,24 @@ try {
 
   const popup = await context.newPage();
   await popup.goto(`chrome-extension://${id}/popup.html`);
+  await popup.click('#tab-settings');
+  for (const { id: theme, colors } of JSON.parse(readFileSync(join(extension, 'themes.json'), 'utf8'))) {
+    await popup.selectOption('#theme', theme);
+    await page.waitForFunction((t) => document.body.dataset.theme === t, theme);
+    const probe = () => getComputedStyle(document.body).getPropertyValue('--accent');
+    assert.equal(await page.evaluate(probe), colors.accent, `${theme} reaches the player`);
+    assert.equal(await popup.evaluate(probe), colors.accent, `${theme} reaches the popup`);
+  }
+  await popup.selectOption('#theme', 'nord');
+  await popup.click('#tab-download');
+  await popup.click('#preset [value="480p"]');
+  await popup.reload();
+  assert.equal(await popup.inputValue('#theme'), 'nord', 'the theme is remembered');
+  assert.equal(await popup.textContent('#preset [aria-pressed="true"]'), '480p', 'the quality is remembered');
+  await page.reload();
+  await page.waitForSelector('.bbbe[data-theme="nord"]');
+  console.log('settings ok');
+
   await popup.click('#tab-download');
   const download = async (...names) => {
     await popup.fill('#urls', names.map((name) => `${recording(name)}?t=5s`).join('\n'));
@@ -121,7 +139,7 @@ try {
   await popup.reload();
   assert.equal(await popup.textContent('#pct'), '50%', 'the job survives closing the popup');
   await popup.click('#cancel');
-  await message('Download cancelled.');
+  await message('You cancelled the download.');
   console.log('downloads ok');
 } finally {
   await context.close();

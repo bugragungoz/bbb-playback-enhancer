@@ -4,6 +4,7 @@ const RECORDING = /^https?:\/\/[^/\s]+\/playback\/presentation\/[\d.]+\/(?:playb
 
 const $ = (id) => document.getElementById(id);
 const session = chrome.storage.session;
+const settings = chrome.storage.local;
 
 function formatTime(seconds) {
   const s = Math.floor(seconds || 0);
@@ -16,7 +17,7 @@ function formatTime(seconds) {
 // ---- Tabs ----
 
 function show(name) {
-  for (const id of ['player', 'download']) {
+  for (const id of ['player', 'download', 'settings']) {
     $(id).hidden = id !== name;
     $(`tab-${id}`).setAttribute('aria-selected', id === name);
   }
@@ -24,6 +25,7 @@ function show(name) {
 
 $('tab-player').onclick = () => show('player');
 $('tab-download').onclick = () => show('download');
+$('tab-settings').onclick = () => show('settings');
 
 // ---- Player ----
 
@@ -57,6 +59,16 @@ $('rate').onchange = (e) => {
 
 // ---- Download ----
 
+function setPreset(preset) {
+  for (const b of $('preset').children) b.setAttribute('aria-pressed', b.value === preset);
+}
+
+$('preset').onclick = (e) => {
+  if (!e.target.value) return;
+  setPreset(e.target.value);
+  settings.set({ preset: e.target.value });
+};
+
 const saveDraft = () => session.set({ draft: $('urls').value });
 
 function showError(text) {
@@ -85,7 +97,7 @@ $('urls').oninput = saveDraft;
 $('file-button').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
   const text = await e.target.files[0].text();
-  $('urls').value = text.split(/[\s,;]+/).filter(Boolean).join('\n');
+  $('urls').value = `${$('urls').value}\n${text}`.split(/[\s,;]+/).filter(Boolean).join('\n');
   e.target.value = '';
   saveDraft();
 };
@@ -93,11 +105,11 @@ $('file').onchange = async (e) => {
 $('start').onclick = async () => {
   const lines = $('urls').value.split(/[\s,;]+/).filter(Boolean);
   const bad = lines.filter((line) => !RECORDING.test(line));
-  if (!lines.length) return showError('Error: enter at least one recording link.');
-  if (bad.length) return showError(`Error: not a BigBlueButton recording link: ${bad[0]}`);
+  if (!lines.length) return showError('There is no link to download. Paste at least one recording link.');
+  if (bad.length) return showError(`This is not a BigBlueButton recording link: ${bad[0]}\nCopy the address from the page where the recording plays.`);
   showError('');
   const urls = [...new Set(lines.map((line) => line.match(RECORDING)[0]))];
-  await chrome.runtime.sendMessage({ action: 'start', urls, preset: $('preset').value });
+  await chrome.runtime.sendMessage({ action: 'start', urls, preset: $('preset').querySelector('[aria-pressed="true"]').value });
   session.remove('draft');
 };
 $('cancel').onclick = () => chrome.runtime.sendMessage({ action: 'cancel' });
@@ -106,12 +118,31 @@ session.onChanged.addListener((changes) => {
   if (changes.job) renderJob(changes.job.newValue);
 });
 
+// ---- Settings ----
+
+async function loadSettings() {
+  const [saved, themes] = await Promise.all([
+    settings.get({ theme: 'bugra', preset: '720p' }),
+    fetch('themes.json').then((response) => response.json()),
+  ]);
+  for (const { id, name } of themes) $('theme').add(new Option(name, id));
+  $('theme').value = saved.theme;
+  document.documentElement.dataset.theme = saved.theme;
+  setPreset(saved.preset);
+}
+
+$('theme').onchange = (e) => {
+  document.documentElement.dataset.theme = e.target.value;
+  settings.set({ theme: e.target.value });
+};
+$('version').textContent = `Version ${chrome.runtime.getManifest().version}`;
+
 // ---- Start ----
 
 (async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   tabId = tab?.id;
-  const [state, saved] = await Promise.all([send('state'), session.get(['job', 'draft', 'tab'])]);
+  const [state, saved] = await Promise.all([send('state'), session.get(['job', 'draft', 'tab']), loadSettings()]);
   session.remove('tab');
   $('urls').value = saved.draft || state?.url || '';
   renderJob(saved.job);

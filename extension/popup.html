@@ -1,56 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="bugra">
 <head>
   <meta charset="utf-8">
   <title>BBB Playback Enhancer</title>
+  <link rel="stylesheet" href="themes.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <nav role="tablist">
-    <button role="tab" id="tab-player" aria-controls="player">Player</button>
-    <button role="tab" id="tab-download" aria-controls="download">Download</button>
+  <nav>
+    <div class="segmented" role="tablist">
+      <button role="tab" id="tab-player" aria-controls="player">Player</button>
+      <button role="tab" id="tab-download" aria-controls="download">Download</button>
+      <button role="tab" id="tab-settings" aria-controls="settings">Settings</button>
+    </div>
   </nav>
 
-  <section id="player" role="tabpanel" aria-labelledby="tab-player">
-    <p id="empty">Open a BigBlueButton recording to control it from here.</p>
+  <section id="player" role="tabpanel" aria-labelledby="tab-player" hidden>
+    <p id="empty" class="muted">Open a BigBlueButton recording to control it from here.</p>
     <div id="controls" hidden>
       <h1 id="title"></h1>
       <input type="range" id="seek" min="0" max="0" step="any" value="0" aria-label="Seek">
       <div class="row">
-        <span class="time"><span id="now">0:00</span> / <span id="end">0:00</span></span>
-        <select id="rate" aria-label="Speed"></select>
+        <span class="mono muted"><span id="now">0:00</span> / <span id="end">0:00</span></span>
+        <select id="rate" class="mono" aria-label="Speed"></select>
       </div>
       <div class="row center">
-        <button id="back" class="pill">-10 s</button>
-        <button id="play" class="pill primary">Play</button>
-        <button id="forward" class="pill">+10 s</button>
+        <button id="back" class="button">Back 10 s</button>
+        <button id="play" class="button primary">Play</button>
+        <button id="forward" class="button">Forward 10 s</button>
       </div>
     </div>
   </section>
 
   <section id="download" role="tabpanel" aria-labelledby="tab-download" hidden>
-    <label for="urls">Recordings, one link per line</label>
-    <textarea id="urls" rows="4" spellcheck="false"
-      placeholder="https://bbb.example.com/playback/presentation/2.3/..."></textarea>
+    <div>
+      <label for="urls">Recordings, one link per line</label>
+      <textarea id="urls" rows="4" spellcheck="false"
+        placeholder="https://bbb.example.com/playback/presentation/2.3/..."></textarea>
+    </div>
+    <div class="setting">
+      <span id="preset-label">Video quality</span>
+      <div id="preset" class="segmented" role="group" aria-labelledby="preset-label">
+        <button value="1080p">1080p</button>
+        <button value="720p">720p</button>
+        <button value="480p">480p</button>
+      </div>
+    </div>
     <div class="row">
-      <button id="file-button" class="pill">Load .txt</button>
+      <button id="file-button" class="button">Add links from .txt</button>
       <input type="file" id="file" accept=".txt,text/plain" hidden>
-      <select id="preset" aria-label="Quality">
-        <option>1080p</option>
-        <option selected>720p</option>
-        <option>480p</option>
-      </select>
-      <button id="start" class="pill primary">Download</button>
-      <button id="cancel" class="pill" hidden>Cancel</button>
+      <button id="start" class="button primary">Download</button>
+      <button id="cancel" class="button" hidden>Cancel download</button>
     </div>
     <p id="error" class="warn" role="alert" hidden></p>
     <div id="job" hidden>
-      <div class="row"><strong id="phase"></strong><span id="pct" class="time"></span></div>
+      <div class="row"><strong id="phase"></strong><span id="pct" class="mono muted"></span></div>
       <progress id="bar" max="100" value="0" aria-labelledby="phase"></progress>
-      <p id="detail" class="time"></p>
+      <p id="detail" class="mono note"></p>
       <p id="message" role="status"></p>
       <details><summary>Log</summary><pre id="log"></pre></details>
     </div>
+  </section>
+
+  <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="setting">
+      <label for="theme">Theme</label>
+      <select id="theme"></select>
+      <p class="note">Changes the player and this window.</p>
+    </div>
+    <p class="mono note" id="version"></p>
   </section>
   <script src="popup.js"></script>
 </body>

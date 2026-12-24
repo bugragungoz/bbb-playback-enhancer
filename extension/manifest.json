@@ -17,7 +17,7 @@
     {
       "matches": ["*://*/playback/presentation/*"],
       "js": ["content.js"],
-      "css": ["content.css"],
+      "css": ["themes.css", "content.css"],
       "run_at": "document_idle"
     }
   ],

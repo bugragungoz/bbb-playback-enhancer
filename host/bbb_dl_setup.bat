@@ -4,7 +4,7 @@ title BBB Playback Enhancer setup
 
 python -c "import sys; sys.exit(sys.version_info < (3, 10))" >nul 2>&1
 if errorlevel 1 (
-    echo Error: Python 3.10 or newer was not found.
+    echo Python 3.10 or newer was not found.
     echo Install it from https://www.python.org/downloads/ with "Add python.exe to PATH" checked.
     goto failed
 )
@@ -22,7 +22,7 @@ python -c "import sys; sys.path.insert(0, sys.argv[1]); import bbb_dl_host; sys.
 if errorlevel 1 (
     winget install --id Gyan.FFmpeg --exact --accept-source-agreements --accept-package-agreements
     if errorlevel 1 (
-        echo Error: ffmpeg could not be installed. Get it from https://ffmpeg.org/download.html
+        echo ffmpeg could not be installed. Get it from https://ffmpeg.org/download.html
         goto failed
     )
 )

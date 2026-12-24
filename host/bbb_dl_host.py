@@ -100,16 +100,16 @@ class Download:
         try:
             ok, text = self.download()
         except Exception as error:
-            ok, text = False, f"Error: {error}"
+            ok, text = False, f"The download failed: {error}"
         if not self.cancelled:
             send({"type": "done", "ok": ok, "text": text})
 
     def download(self) -> tuple[bool, str]:
         if not re.match(r"https?://", self.url):
-            return False, "Error: not a web address."
+            return False, "This is not a web address. Paste the link of a recording."
         ffmpeg = find_ffmpeg()
         if not ffmpeg:
-            return False, "Error: ffmpeg was not found. Run host\\bbb_dl_setup.bat again."
+            return False, "ffmpeg was not found. Run host\\bbb_dl_setup.bat again."
         width, height, speed, crf = PRESETS.get(self.preset, PRESETS["720p"])
         os.makedirs(OUTPUT_DIR, exist_ok=True)
         before = set(Path(OUTPUT_DIR).glob("*.mp4"))
@@ -142,7 +142,7 @@ class Download:
         if self.date:
             for partial in set(Path(OUTPUT_DIR).glob(f"{self.date}_*.mp4")) - before:
                 partial.unlink()
-        return False, self.error or f"Error: bbb-dl stopped with code {code}. See the log."
+        return False, self.error or f"bbb-dl stopped with code {code}. The log shows its last messages."
 
     def handle(self, line: str) -> None:
         if not line:
@@ -166,11 +166,11 @@ class Download:
             if match := DATE.match(line):
                 self.date = match[1]
             if line.startswith("Error"):
-                self.error = line
+                self.error = line.removeprefix("Error: ")
             if "Executable doesn't exist" in line:
-                self.error = "Error: the browser that bbb-dl uses is missing. Run host\\bbb_dl_setup.bat again."
+                self.error = "The browser that bbb-dl uses is missing. Run host\\bbb_dl_setup.bat again."
             if "No module named 'bbb_dl'" in line:
-                self.error = "Error: bbb-dl is not installed. Run host\\bbb_dl_setup.bat again."
+                self.error = "bbb-dl is not installed. Run host\\bbb_dl_setup.bat again."
             send({"type": "log", "text": line[:300]})
 
     def progress(self, share: float | None, text: str) -> None:

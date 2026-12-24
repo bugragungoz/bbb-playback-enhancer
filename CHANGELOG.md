@@ -25,6 +25,8 @@ extension, load the `extension` folder and run `host\bbb_dl_setup.bat` once.
 
 - Single and batch downloads share one tab and one queue.
 - The setup no longer asks for the extension ID and also registers Microsoft Edge.
-- New design, no web fonts. The extension no longer asks for the downloads permission or access to
+- New design with 33 themes and no web fonts. The theme and the video quality are remembered.
+- Links from a `.txt` file are added to the list instead of replacing it.
+- The extension no longer asks for the downloads permission or access to
   all sites beyond the player pages.
 - Python 3.10 or newer is required.

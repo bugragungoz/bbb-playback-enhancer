@@ -76,23 +76,23 @@
       <output data-el="tip" hidden></output>
     </div>
     <div class="bbbe-row">
-      <button data-act="play" class="bbbe-play" title="Play / pause (Space)" aria-label="Play or pause">
+      <button data-act="play" class="bbbe-play">
         ${icon('play', '<path d="M8 5.5v13l10.5-6.5z"/>')}${icon('pause', '<path d="M8.5 5.5v13M15.5 5.5v13"/>')}
       </button>
-      <button data-act="back" title="Back 10 s (Left)" aria-label="Back 10 seconds">
+      <button data-act="back" title="Back 10 s (Left arrow)" aria-label="Back 10 seconds">
         ${icon('back', '<path d="M4 5v5h5M4.6 10a8 8 0 1 1-.4 4"/>')}
       </button>
-      <button data-act="forward" title="Forward 10 s (Right)" aria-label="Forward 10 seconds">
+      <button data-act="forward" title="Forward 10 s (Right arrow)" aria-label="Forward 10 seconds">
         ${icon('forward', '<path d="M20 5v5h-5M19.4 10a8 8 0 1 0 .4 4"/>')}
       </button>
-      <button data-act="mute" title="Mute (M)" aria-label="Mute">
+      <button data-act="mute">
         ${icon('sound', '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')}
         ${icon('muted', '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/>')}
       </button>
       <input type="range" data-el="volume" min="0" max="1" step="0.05" aria-label="Volume">
       <span class="bbbe-time"><span data-el="now">0:00</span> / <span data-el="end">0:00</span></span>
       <span class="bbbe-title" data-el="title"></span>
-      <button data-act="rates" class="bbbe-rate" title="Speed (< and >)" aria-haspopup="true" aria-expanded="false" data-el="rate">1x</button>
+      <button data-act="rates" class="bbbe-rate" title="Speed (&lt; and &gt;)" aria-haspopup="true" aria-expanded="false" data-el="rate">1x</button>
       <button data-act="fullscreen" title="Fullscreen (F)" aria-label="Fullscreen">
         ${icon('fullscreen', '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>')}
       </button>
@@ -116,7 +116,7 @@
     rates: () => openMenu(el('menu').hidden),
     async download() {
       const reply = await chrome.runtime.sendMessage({ action: 'openDownload' }).catch(() => null);
-      if (!reply?.ok) toast('Click the extension icon in the toolbar to download.', 5000);
+      if (!reply?.ok) toast('This browser did not open the download window. Click the extension icon in the toolbar.', 5000);
     },
   };
 
@@ -162,12 +162,20 @@
     document.addEventListener('fullscreenchange', wakeBar);
   }
 
+  function label(act, name, key) {
+    const button = bar.querySelector(`[data-act="${act}"]`);
+    button.title = `${name} (${key})`;
+    button.setAttribute('aria-label', name);
+  }
+
   function render() {
     const end = duration();
     const now = video.currentTime;
     const volume = video.muted ? 0 : video.volume;
     bar.dataset.paused = video.paused;
     bar.dataset.muted = volume === 0;
+    label('play', video.paused ? 'Play' : 'Pause', 'Space');
+    label('mute', volume ? 'Mute' : 'Unmute', 'M');
     el('now').textContent = formatTime(now);
     el('end').textContent = formatTime(end);
     el('seek').max = end;
@@ -287,12 +295,22 @@
     video = found;
     if (!bar) createBar();
     document.body.classList.add('bbbe');
+    document.body.dataset.theme = theme;
     for (const event of ['play', 'pause', 'timeupdate', 'seeking', 'durationchange', 'volumechange', 'ratechange']) {
       video.addEventListener(event, render);
     }
     render();
   }
 
-  attach();
-  setInterval(attach, 500);
+  let theme = 'bugra';
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.theme) return;
+    theme = changes.theme.newValue;
+    if (bar) document.body.dataset.theme = theme;
+  });
+  chrome.storage.local.get({ theme }).then((saved) => {
+    theme = saved.theme;
+    attach();
+    setInterval(attach, 500);
+  });
 })();
