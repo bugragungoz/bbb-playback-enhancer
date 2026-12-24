@@ -1,28 +1,11 @@
-# Dependencies
+# Written by host/bbb_dl_setup.bat
+host/com.bbbtool.downloader.json
+host/bbb_dl_host_run.bat
+
+__pycache__/
 node_modules/
-
-# Build artifacts
 *.zip
-dist/
-
-# IDE
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-
-# BBB-DL setup — generated at install time, not for version control
-terminal_ciktisi.txt
-update.txt
-com.bbbtool.downloader.json
-bbb_dl_host_run.bat
-
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
