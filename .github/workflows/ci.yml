@@ -34,3 +34,6 @@ jobs:
           call host\bbb_dl_setup.bat < nul
           if errorlevel 1 exit /b 1
           reg query "HKCU\Software\Google\Chrome\NativeMessagingHosts\com.bbbtool.downloader"
+      - name: The helper finds the installed ffmpeg
+        working-directory: host
+        run: python -c "import bbb_dl_host as h; folder = h.find_ffmpeg(); print(folder); assert folder"
