@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "BBB Playback Enhancer",
+  "version": "2.0.0",
+  "description": "A cleaner player and one-click MP4 downloads for BigBlueButton recordings.",
+  "author": "Buğra Güngöz",
+  "homepage_url": "https://github.com/bugragungoz/bbb-playback-enhancer",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsMkXsd9RHj3W0b1Wkyo8gAxxApFrHCtQ2ujVFmw693W27Bafd82vwjUHT3fuG6V1wmoF+lw9uOSicSp2RclRbXBs8TjQ2KS/N/u0H221VkRovgGO5rQpxCeb2XVVFJeNUguEPNlJFCl8wzBnj4tmmOeL+cuL4fY7OrpK4tdaFapf8N0NZrEvefiTe52ArX5QQt17Drs4tUoG5p50qz31s0ALQ2i3kqxWUWgfG0RFcJQ0j1U+2v2pOwXusYrNfVC2LMy3rH5jirQZvLRgIcXQb6EH2o3YBcKzRZcviE5K0qfVew/xPX9dIw+/cKTJvsDh0YHWAuRq14SXeMCYNXpKrwIDAQAB",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["*://*/playback/presentation/*"],
+      "js": ["content.js"],
+      "css": ["themes.css", "content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["nativeMessaging", "storage"]
+}

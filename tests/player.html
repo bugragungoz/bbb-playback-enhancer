@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Playback</title>
+<!-- The parts of the BigBlueButton player (bbb-playback 5.6) that the extension relies on -->
+<style>
+  body { margin: 0; }
+  .player-wrapper { display: grid; height: 100vh; }
+  .content .inactive { display: none; }
+  .top-content { display: flex; height: 100%; }
+  .presentation-wrapper { width: 100%; background: #fff; }
+</style>
+<script>
+  // BBB shows the player only once the recording data has arrived
+  setTimeout(() => {
+    document.body.innerHTML = `<div class="player-wrapper" id="player">
+      <div class="top-bar"><span class="title">&lt;img src=x onerror="document.title='xss'"&gt;</span></div>
+      <div class="media"><div class="webcams-wrapper" id="webcams"><video src="/audio.wav"></video></div></div>
+      <div class="application">Chat</div>
+      <div class="content"><div class="top-content">
+        <div class="presentation-wrapper" id="presentation">Slide</div>
+        <span><div class="screenshare-wrapper inactive" id="screenshare"><video></video></div></span>
+      </div></div>
+    </div>`;
+  }, 700);
+</script>
