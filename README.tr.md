@@ -1,6 +1,6 @@
 > [!WARNING]
 > 2.0 sürümü, gerçek BigBlueButton oynatıcısında örnek bir kayıtla, Linux'ta Chromium ile denendi.
-> Henüz denenmedi: gerçek bir üniversite sunucusu, Windows'ta tarayıcıdan başlatılan indirme, Brave ve
+> Henüz denenmedi: canlı bir BigBlueButton sunucusu, Windows'ta tarayıcıdan başlatılan indirme, Brave ve
 > Edge. Orada bir şey çalışmazsa **Log** altındaki yazıyla
 > [sorun bildirin](https://github.com/bugragungoz/bbb-playback-enhancer/issues).
 

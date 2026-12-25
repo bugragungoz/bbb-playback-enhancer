@@ -1,6 +1,6 @@
 > [!WARNING]
 > Version 2.0 was tested with a sample recording on the real BigBlueButton player, in Chromium on
-> Linux. Not tested yet: a real university server, a download started from the browser on Windows,
+> Linux. Not tested yet: a live BigBlueButton server, a download started from the browser on Windows,
 > Brave and Edge. If something fails there, please
 > [open an issue](https://github.com/bugragungoz/bbb-playback-enhancer/issues) with the text under **Log**.
 
