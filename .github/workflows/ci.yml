@@ -20,6 +20,11 @@ jobs:
       - run: npm install --no-save playwright@1.63.0
       - run: npx playwright install --with-deps chromium
       - run: node tests/extension.mjs
+      - name: The release package loads as it is
+        run: |
+          tools/package.sh
+          unzip -q bbb-playback-enhancer.zip -d package
+          node tests/extension.mjs package
       - run: python3 -m unittest discover tests
 
   host-windows:
