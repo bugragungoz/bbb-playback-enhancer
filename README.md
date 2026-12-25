@@ -9,7 +9,7 @@
 <h1 align="center">BBB Playback Enhancer</h1>
 <p align="center"><b>Watch BigBlueButton recordings in a plain player and save them as MP4.</b></p>
 <p align="center"><b>English</b> | <a href="README.tr.md">Türkçe</a></p>
-<p align="center"><a href="https://github.com/bugragungoz/bbb-playback-enhancer/archive/refs/heads/master.zip"><b>Download</b></a> · <a href="docs/MANUAL.md">User manual</a> · <a href="CHANGELOG.md">Changes</a></p>
+<p align="center"><a href="https://github.com/bugragungoz/bbb-playback-enhancer/releases/latest/download/bbb-playback-enhancer.zip"><b>Download</b></a> · <a href="docs/MANUAL.md">User manual</a> · <a href="CHANGELOG.md">Changes</a></p>
 
 ![A recording with the control bar and the speed menu open](docs/screenshot-player.png)
 
@@ -36,16 +36,17 @@ but not downloaded.
 
 ## Installation
 
-1. [Download](https://github.com/bugragungoz/bbb-playback-enhancer/archive/refs/heads/master.zip) the
-   project and unpack it to a folder that will stay there.
+1. [Download](https://github.com/bugragungoz/bbb-playback-enhancer/releases/latest/download/bbb-playback-enhancer.zip)
+   the ZIP and unpack it to a folder that will stay there.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the `extension` folder. The player works now.
+3. Choose **Load unpacked** and select the folder you unpacked, the one with `manifest.json` in it. The
+   player works now. If you downloaded the source code instead, select its `extension` folder.
 4. For downloads, install [Python 3.10 or newer](https://www.python.org/downloads/) with **Add
    python.exe to PATH** checked.
 5. Run `host\bbb_dl_setup.bat`. It installs [bbb-dl](https://github.com/C0D3D3V/bbb-dl), the browser it
    uses and ffmpeg. It does not ask for administrator rights.
 
-Videos are saved to `C:\croxz`. If you move the project folder, load the extension and run the setup
+Videos are saved to `C:\croxz`. If you move the folder, load the extension and run the setup
 again.
 
 ## How it was made

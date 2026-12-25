@@ -1,16 +1,16 @@
 // The extension in Chromium, together with the real host and a stand-in for bbb-dl (Linux only).
-// Run: npm install --no-save playwright && node tests/extension.mjs
+// Run: npm install --no-save playwright && node tests/extension.mjs [folder]
 
 import assert from 'node:assert/strict';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = join(import.meta.dirname, '..');
-const extension = join(root, 'extension');
+const extension = resolve(process.argv[2] ?? join(root, 'extension'));
 const id = /EXTENSION_ID = "(\w+)"/.exec(readFileSync(join(root, 'host/bbb_dl_host.py'), 'utf8'))[1];
 
 // 60 s of silence, 8 kHz, 8 bit

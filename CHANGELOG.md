@@ -1,9 +1,9 @@
 # Changelog
 
-## 2.0.0 (not released)
+## 2.0.0 (2026-12-25)
 
 The extension moved to `extension/` and has a new, fixed ID. **Updating from 1.x:** remove the old
-extension, load the `extension` folder and run `host\bbb_dl_setup.bat` once.
+extension, load the unpacked folder and run `host\bbb_dl_setup.bat` once.
 
 ### Fixed
 

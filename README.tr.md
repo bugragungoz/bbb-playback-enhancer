@@ -9,7 +9,7 @@
 <h1 align="center">BBB Playback Enhancer</h1>
 <p align="center"><b>BigBlueButton kayıtlarını sade bir oynatıcıda izleyin, MP4 olarak kaydedin.</b></p>
 <p align="center"><a href="README.md">English</a> | <b>Türkçe</b></p>
-<p align="center"><a href="https://github.com/bugragungoz/bbb-playback-enhancer/archive/refs/heads/master.zip"><b>İndir</b></a> · <a href="docs/MANUAL.tr.md">Kullanım kılavuzu</a> · <a href="CHANGELOG.md">Değişiklikler</a></p>
+<p align="center"><a href="https://github.com/bugragungoz/bbb-playback-enhancer/releases/latest/download/bbb-playback-enhancer.zip"><b>İndir</b></a> · <a href="docs/MANUAL.tr.md">Kullanım kılavuzu</a> · <a href="CHANGELOG.md">Değişiklikler</a></p>
 
 ![Kontrol çubuğu ve hız menüsü açık bir kayıt](docs/screenshot-player.png)
 
@@ -35,16 +35,17 @@ sistemde çalışır, indirme için Windows gerekir. Giriş isteyen kayıtlar oy
 
 ## Kurulum
 
-1. Projeyi [indirin](https://github.com/bugragungoz/bbb-playback-enhancer/archive/refs/heads/master.zip)
+1. ZIP dosyasını [indirin](https://github.com/bugragungoz/bbb-playback-enhancer/releases/latest/download/bbb-playback-enhancer.zip)
    ve yeri değişmeyecek bir klasöre çıkarın.
 2. `chrome://extensions` sayfasını açın, **Geliştirici modu**nu etkinleştirin.
-3. **Paketlenmemiş öğe yükle** ile `extension` klasörünü seçin. Oynatıcı artık çalışır.
+3. **Paketlenmemiş öğe yükle** ile çıkardığınız klasörü, içinde `manifest.json` olanı seçin. Oynatıcı
+   artık çalışır. Kaynak kodu indirdiyseniz içindeki `extension` klasörünü seçin.
 4. İndirme için [Python 3.10 ya da yenisini](https://www.python.org/downloads/) **Add python.exe to
    PATH** işaretliyken kurun.
 5. `host\bbb_dl_setup.bat` dosyasını çalıştırın. [bbb-dl](https://github.com/C0D3D3V/bbb-dl), kullandığı
    tarayıcı ve ffmpeg kurulur. Yönetici izni istemez.
 
-Videolar `C:\croxz` klasörüne kaydedilir. Proje klasörünü taşırsanız eklentiyi yeniden yükleyin ve
+Videolar `C:\croxz` klasörüne kaydedilir. Klasörü taşırsanız eklentiyi yeniden yükleyin ve
 kurulumu yeniden çalıştırın.
 
 ## Nasıl yapıldı
